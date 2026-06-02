@@ -1,16 +1,16 @@
 export const colors = {
-  background: '#050812',          // Deep night blue
-  surface: '#0A0F22',             // Dark blue container
-  surfaceVariant: '#101B36',      // Lighter dark blue for highlights
-  primary: '#F2C020',             // Premium Gold
-  onPrimary: '#050812',           // Text on Gold
-  secondary: '#2563EB',           // Team A color (Blue)
-  danger: '#EF4444',              // Team B color / error / Sable (Red)
-  dangerVariant: '#FCA5A5',       // Team B text highlight
-  success: '#10B981',             // Success / Correct answer (Green)
-  text: '#F4F4F6',                // Light text
-  textMuted: '#9CA3AF',           // Muted text
-  outline: '#1F2937',             // Borders
-  ice: '#38BDF8',                 // Ice / Freeze (Cyan)
-  purple: '#A855F7',              // Magnet / Imán (Purple)
+  background: '#0F172A',          // Deep Slate Space/Indigo
+  surface: '#1E293B',             // Slate Container
+  surfaceVariant: '#334155',      // Active slate container highlights
+  primary: '#F59E0B',             // Vibrant Amber
+  onPrimary: '#0F172A',           // Dark text on Amber
+  secondary: '#0EA5E9',           // Team A (Cyan-Blue)
+  danger: '#F43F5E',              // Team B (Rose-Red)
+  dangerVariant: '#FDA4AF',       // Rose highlight text
+  success: '#10B981',             // Correct answer / Success (Emerald)
+  text: '#F8FAFC',                // Off-white slate reader
+  textMuted: '#94A3B8',           // Muted slate gray
+  outline: '#334155',             // Border element outlines
+  ice: '#22D3EE',                 // Cyan Ice
+  purple: '#A855F7',              // Magic purple
 };
