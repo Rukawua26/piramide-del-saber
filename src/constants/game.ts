@@ -25,7 +25,7 @@ export const initialGameState: GameState = {
   scoreA: 0,
   scoreB: 0,
   turn: 'A',
-  phase: 'intro',
+  phase: 'presentation',
   frozenA: false,
   frozenB: false,
   usedQuestionIds: [],

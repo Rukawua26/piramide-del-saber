@@ -1,5 +1,5 @@
-import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, Text, TouchableOpacity, View } from 'react-native';
 import { styles } from '../styles/gameStyles';
 import { colors } from '../theme/colors';
 import { GameState } from '../types/game';
@@ -17,13 +17,30 @@ export function ResultScreen({ state, onNextTurn }: ResultProps) {
   const correctOptLetter = optionLetters[state.activeQuestion.correctIndex];
   const correctOptText = state.activeQuestion.options[state.activeQuestion.correctIndex];
 
+  const scaleAnim = useRef(new Animated.Value(0)).current;
+  const opacityAnim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.parallel([
+      Animated.spring(scaleAnim, { toValue: 1, friction: 5, tension: 40, useNativeDriver: true }),
+      Animated.timing(opacityAnim, { toValue: 1, duration: 300, useNativeDriver: true }),
+    ]).start();
+  }, [scaleAnim, opacityAnim]);
+
+  const titleColor = isCorrect ? colors.success : colors.danger;
+
   return (
     <View style={styles.centerContainer}>
-      <Text style={[styles.resultTitle, { color: isCorrect ? colors.success : colors.danger }]}>
+      <Animated.Text
+        style={[
+          styles.resultTitle,
+          { color: titleColor, transform: [{ scale: scaleAnim }], opacity: opacityAnim },
+        ]}
+      >
         {isCorrect ? '✅ ¡CORRECTO!' : '❌ ¡INCORRECTO!'}
-      </Text>
+      </Animated.Text>
 
-      <View style={styles.card}>
+      <Animated.View style={[styles.card, { opacity: opacityAnim }]}>
         <Text style={styles.resultMessage}>{state.message}</Text>
 
         <View style={styles.referenceContainer}>
@@ -39,7 +56,7 @@ export function ResultScreen({ state, onNextTurn }: ResultProps) {
             </Text>
           </View>
         ) : null}
-      </View>
+      </Animated.View>
 
       <TouchableOpacity style={styles.primaryButton} onPress={onNextTurn}>
         <Text style={styles.primaryButtonText}>CONTINUAR</Text>

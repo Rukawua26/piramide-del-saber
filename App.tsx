@@ -10,6 +10,7 @@ import { CimaVenganzaScreen } from './src/screens/CimaVenganzaScreen';
 import { ConfigScreen } from './src/screens/ConfigScreen';
 import { InstructionsScreen } from './src/screens/InstructionsScreen';
 import { IntroScreen } from './src/screens/IntroScreen';
+import { PresentationScreen } from './src/screens/PresentationScreen';
 import { QuestionScreen } from './src/screens/QuestionScreen';
 import { ResultScreen } from './src/screens/ResultScreen';
 import { VictoryScreen } from './src/screens/VictoryScreen';
@@ -55,6 +56,8 @@ function GameContent() {
 
   function renderScreen() {
     switch (game.state.phase) {
+      case 'presentation':
+        return <PresentationScreen onComplete={() => game.updateState({ phase: 'intro' })} />;
       case 'intro':
         return <IntroScreen updateState={game.updateState} />;
       case 'instructions':

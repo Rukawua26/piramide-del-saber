@@ -6,6 +6,7 @@ import { GameState, Phase } from '../types/game';
 export type StateUpdater = Partial<GameState> | ((prev: GameState) => GameState);
 
 const validPhases: Phase[] = [
+  'presentation',
   'intro',
   'instructions',
   'config',

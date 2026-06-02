@@ -3,6 +3,7 @@ import { Question } from '../data/questions';
 export type Team = 'A' | 'B';
 
 export type Phase =
+  | 'presentation'
   | 'intro'
   | 'instructions'
   | 'config'
