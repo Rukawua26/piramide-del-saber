@@ -1,0 +1,46 @@
+# Expo
+.expo/
+node_modules/
+android/
+ios/
+*.apk
+*.aab
+*.keystore
+*.p12
+*.mobileprovision
+.git/
+.expo-shared/
+.web/
+.web/build/
+dist/
+.cache/
+expo-assets.json
+expo-module.config.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw*
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Test
+coverage/
+.jest/
+test-results/
+
+# Env
+.env
+.env.*
